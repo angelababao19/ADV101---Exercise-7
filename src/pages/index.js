@@ -6,11 +6,7 @@ export default function Index() {
       {/* Navbar */}
       <nav className="flex items-center justify-between px-6 md:px-16 py-4 bg-white shadow-sm border-b border-gray-100">
         <h1 className="text-2xl font-bold text-[var(--text-dark)]">TaskTrail</h1>
-        <div className="hidden md:flex gap-8 font-medium text-[var(--muted)]">
-          <a href="#features" className="hover:text-[var(--text-dark)]">Features</a>
-          <a href="#about" className="hover:text-[var(--text-dark)]">About</a>
-          <a href="#contact" className="hover:text-[var(--text-dark)]">Contact</a>
-        </div>
+
         <div className="flex gap-3">
           <a
             href="/login"

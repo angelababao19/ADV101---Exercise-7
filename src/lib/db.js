@@ -7,8 +7,11 @@ const pool = mysql.createPool({
   database: process.env.DB_NAME || 'tasktrail',
   port: process.env.DB_PORT ? Number(process.env.DB_PORT) : 3306,
   waitForConnections: true,
-  connectionLimit: 10,
+  connectionLimit: 5,
   queueLimit: 0,
+  enableKeepAlive: true,
+  keepAliveInitialDelayMs: 0,
+  waitForConnectionsMillis: 5000,
 });
 
 export default pool;

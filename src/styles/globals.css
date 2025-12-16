@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root{
+  --white: #FFFFFF;
   --purple: #DFB8FD;
   --blue: #B8B7FD;
   --light-blue: #B8CEFF;
@@ -10,6 +11,30 @@
   --text-dark: #2f2f36;
   --muted: #6b6b75;
   --card-radius: 16px;
+
+    /* Brand */
+  --primary: #7c6afa;
+  --primary-light: #edeaff;
+  --primary-soft: #f6f2ff;
+
+  /* Surfaces */
+  --surface: #ffffff;
+  --surface-alt: #f7f8fa;
+  --surface-strong: #eef0f6;
+
+  /* Text */
+  --text-main: #1f1f1f;
+  --text-muted: #6c7280;
+  --text-soft: #a3a7b0;
+
+  /* Borders + Shadows */
+  --border: #e5e7eb;
+  --shadow-soft: 0 2px 6px rgba(0,0,0,0.04);
+  --shadow-medium: 0 4px 12px rgba(0,0,0,0.06);
+
+  /* Radiuses */
+  --rounded: 10px;
+  --rounded-lg: 14px;
 }
 
 /* Page + layout */

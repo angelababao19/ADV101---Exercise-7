@@ -5,17 +5,61 @@ export default function Register() {
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [agree, setAgree] = useState(false);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     document.body.classList.add("no-scroll");
     return () => document.body.classList.remove("no-scroll");
   }, []);
-  
-  const handleRegister = (e) => {
+
+  const handleRegister = async (e) => {
     e.preventDefault();
-    if (!agree) return alert("Please agree to the Terms and Conditions");
-    alert("Registered (dummy) — go to login");
-    router.push("/login");
+    setError("");
+    const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+
+    if (!name || !email || !password) {
+      setError("Please fill in all fields");
+      return;
+    }
+
+    if (!emailRegex.test(email)) {
+      setError("Please enter a valid email address");
+      return;
+    }
+
+    if (!agree) {
+      setError("Please agree to the Terms and Conditions");
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const response = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, password })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setError(data.error || "Registration failed");
+        setLoading(false);
+        return;
+      }
+
+      // Success — redirect to login
+      alert("Account created successfully! Please log in.");
+      router.push("/login");
+    } catch (err) {
+      setError("An error occurred. Please try again.");
+      setLoading(false);
+    }
   };
 
   return (
@@ -25,14 +69,31 @@ export default function Register() {
         <div className="h2">Join TaskTrail and start organizing your projects</div>
 
         <form className="form" onSubmit={handleRegister}>
+          {error && <div style={{ color: "red", marginBottom: "10px", fontSize: "14px" }}>{error}</div>}
+
           <div className="field">
             <div className="label">Full name</div>
-            <input className="input" type="text" placeholder="Your name" required />
+            <input
+              className="input"
+              type="text"
+              placeholder="Your name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              required
+            />
           </div>
 
           <div className="field">
             <div className="label">Email</div>
-            <input className="input" type="email" placeholder="you@domain.com" required />
+            <input
+              className="input"
+              type="email"
+              placeholder="you@domain.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              pattern="[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"
+            />
           </div>
 
           <div className="field">
@@ -42,6 +103,8 @@ export default function Register() {
                 className="input"
                 type={showPassword ? "text" : "password"}
                 placeholder="Create a password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
                 required
               />
               <button
@@ -71,7 +134,9 @@ export default function Register() {
             I agree to the<a className="link" href="#">Terms and Conditions</a>
           </label>
 
-          <button className="btn" type="submit" style={{ marginTop: 8 }}>Create account</button>
+          <button className="btn" type="submit" style={{ marginTop: 8 }} disabled={loading}>
+            {loading ? "Creating account..." : "Create account"}
+          </button>
         </form>
 
         <div className="small" style={{ marginTop: 12 }}>
